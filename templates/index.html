@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Solar System - Alternate Energy Professionals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}"> 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+
+    <script>
+        const LOTTIE_SPLASH_PATH = "{{ url_for('static', filename='js/splash_animatioin.json') }}";
+    </script>
+
+    </head>
+
+</head>
+<body class="font-sans flex flex-col min-h-screen">
+
+<style>
+        /* Full-screen overlay CSS */
+        #splash-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff; /* Dark background to match your site */
+            z-index: 9999; /* Highest layer */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease-out; /* Fading effect */
+            opacity: 1; /* Start visible */
+        }
+        #lottie-container {
+            width: 300px; /* Animation size */
+            height: 300px;
+        }
+    </style>
+
+    <div id="splash-overlay">
+        <div id="lottie-container"></div>
+    </div>    
+
+    <nav class="sticky top-0 bg-gray-900/90 backdrop-blur-sm shadow-2xl z-50 border-b-2 border-transparent flow-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="{{ url_for('home') }}" class="flex items-center cursor-pointer transition transform hover:scale-105">
+                    
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Master Solar System Logo" class="w-10 h-10 mr-3 rounded-full object-cover border-2 border-blue-500 transition duration-300 hover:border-red-500 shadow-lg">
+                    <div class="text-3xl font-extrabold text-white"><span class="text-blue-500">Master</span> Solar System</div>
+                </a>
+                
+                <div class="nav-menu hidden md:flex flex-grow justify-center space-x-8 items-center">
+                    
+                    <a href="{{ url_for('home') }}" class="text-gray-300 font-semibold hover:text-red-500 transition border-b-2 border-transparent hover:border-blue-500 pb-1">Home</a>
+                    
+                    <a href="{{ url_for('dashboard') }}" class="text-gray-300 font-semibold hover:text-red-500 transition border-b-2 border-transparent hover:border-blue-500 pb-1">Dashboard</a>
+                    
+                    <!-- <a href="{{ url_for('reports') }}" class="text-gray-300 font-semibold hover:text-red-500 transition border-b-2 border-transparent hover:border-blue-500 pb-1">Reports</a>
+
+                    <a href="{{ url_for('historical_data') }}" class="text-gray-300 font-semibold hover:text-red-500 transition border-b-2 border-transparent hover:border-blue-500 pb-1">Historical Data</a> -->
+
+                    <a href="{{ url_for('about_us') }}" class="text-gray-300 font-semibold hover:text-red-500 transition border-b-2 border-transparent hover:border-blue-500 pb-1">About</a>
+                    
+                    <a href="{{ url_for('contact') }}" class="bg-red-600 px-4 py-2 rounded-full font-bold hover:bg-red-700 transition">Contact</a>
+                </div>
+                
+                <div class="hamburger md:hidden">
+                    <button onclick="toggleMenu()" class="text-blue-400 hover:text-red-500">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="mobile-menu" class="hidden md:hidden bg-gray-900 px-4 pb-4 space-y-2">
+                <a href="{{ url_for('home') }}" class="block py-2 text-white font-medium hover:text-blue-500 border-l-4 border-transparent hover:border-red-500 pl-4 transition">Home</a>
+                <a href="{{ url_for('dashboard') }}" class="block py-2 text-white font-medium hover:text-blue-500 border-l-4 border-transparent hover:border-red-500 pl-4 transition">Dashboard</a>
+                <a href="{{ url_for('reports') }}" class="block py-2 text-white font-medium hover:text-blue-500 border-l-4 border-transparent hover:border-red-500 pl-4 transition">Reports</a>
+                <a href="{{ url_for('historical_data') }}" class="block py-2 text-white font-medium hover:text-blue-500 border-l-4 border-transparent hover:border-red-500 pl-4 transition">Historical Data</a>
+                <a href="{{ url_for('about_us') }}" class="block py-2 text-white font-medium hover:text-blue-500 border-l-4 border-transparent hover:border-red-500 pl-4 transition">About</a>
+                <a href="{{ url_for('contact') }}" class="block py-2 text-white font-medium hover:text-blue-500 border-l-4 border-transparent hover:border-red-500 pl-4 transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+        
+        <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+            
+            <div id="slideshow-background" class="absolute inset-0 w-full h-full">
+                <div class="relative w-full h-full"> 
+                    <div id="slider-container" class="relative w-full h-full"> 
+                        
+                        <div class="slide slide-1 active absolute inset-0 transition-opacity duration-500 ease-in-out bg-cover bg-center"></div>
+                        <div class="slide slide-2 absolute inset-0 transition-opacity duration-500 ease-in-out bg-cover bg-center"></div>
+                        <div class="slide slide-3 absolute inset-0 transition-opacity duration-500 ease-in-out bg-cover bg-center"></div>
+                        <div class="slide slide-4 absolute inset-0 transition-opacity duration-500 ease-in-out bg-cover bg-center"></div>
+
+                    </div>
+
+                    <div class="absolute inset-0 bg-black/60 z-5"></div>
+                </div>
+
+                <button onclick="changeSlide(-1)" class="absolute left-0 top-1/2 -translate-y-1/2 p-3 bg-black/50 text-white hover:bg-black/70 transition z-20 rounded-r-lg">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+                <button onclick="changeSlide(1)" class="absolute right-0 top-1/2 -translate-y-1/2 p-3 bg-black/50 text-white hover:bg-black/70 transition z-20 rounded-l-lg">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </button>
+            </div>
+            
+            <div class="solar-field z-10">
+                <div id="particle-container"></div>
+            </div>
+            
+            <div class="text-center z-20 max-w-5xl px-4 backdrop-blur-sm bg-gray-900/40 p-10 rounded-xl shadow-2xl hero-subtle-glow">
+                <p class="text-xl text-blue-400 font-medium mb-3">CLEAN ENERGY. RELIABLE POWER. SMART FUTURE.</p>
+                <h1 class="text-6xl md:text-8xl font-extrabold mb-6 text-white leading-tight transition duration-500 hover:text-blue-400">
+                    Powering Tomorrow <span class="text-red-500">Beyond the Grid</span>
+                </h1>
+                <p class="text-2xl md:text-3xl mb-12 text-gray-300 max-w-3xl mx-auto">
+                    Master Solar System delivers cutting-edge, high-efficiency solar solutions for continuous, sustainable energy flow.
+                </p>
+                <button class="solar-pulse bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-10 rounded-full shadow-blue-500/50 transition transform hover:scale-105 text-lg" onclick="showPage('contact')">
+                    Request a Free Solar Quote
+                </button>
+            </div>
+            
+            <div class="absolute bottom-0 left-0 w-full h-1 bg-transparent flow-border z-20"></div>
+        </section>
+
+        <section id="main-content" class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+
+                <div class="bg-gray-800 p-10 rounded-xl shadow-2xl border-t-4 border-red-500/80 transform hover:scale-[1.005] transition duration-500 content-card-hover">
+                    <h2 class="text-4xl font-extrabold mb-10 text-center text-red-500">A Vision for a Brighter Future</h2>
+                    <div class="md:flex gap-10 items-center">
+                        <div class="md:w-1/3 flex flex-col items-center mb-8 md:mb-0">
+                            <img src="{{ url_for('static', filename='images/ceo1.png') }}" alt="Master Solar System CEO" class="w-40 h-40 object-cover rounded-full border-4 border-blue-500 shadow-xl mb-4">
+
+                            <h3 class="text-2xl font-bold text-white">Mr. Junaid Khan</h3>
+                            <p class="text-blue-400 text-lg mb-2">Founder & CEO</p><p class="text-md text-green-400 font-semibold border-t border-gray-700 pt-2">10+ Years Experience & ISO Certified</p>
+                        </div>
+                        
+                        <div class="md:w-2/3">
+                            <p class="text-lg mb-4 italic text-gray-300 border-l-4 border-blue-500 pl-4">
+                                "Our commitment is simple: to provide Pakistan with reliable, resilient, and affordable energy independence. Every solar panel we install is a step toward a sustainable future, free from load shedding and high energy costs. We are not just selling solar; we are powering dreams."
+                            </p>
+                            <p class="text-md text-gray-400 mt-6">
+                                The journey of Master Solar System began with a conviction that clean energy should be accessible to all. We leverage **German and Chinese advanced technology** to ensure optimal performance even in challenging climates. Join us in this energy revolution.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-4xl font-extrabold mb-12 text-center text-blue-500">Our Comprehensive Solar Services</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-gray-800 p-6 rounded-xl shadow-2xl transition duration-500 hover:bg-gray-700 hover:shadow-blue-500/50 hover:shadow-xl border-b-4 border-blue-500 group">
+                            <div class="text-blue-500 mb-4">
+                                <svg class="w-10 h-10 group-hover:scale-110 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3 text-white">On-Grid Systems</h3>
+                            <p class="text-gray-400">Seamlessly integrate with the national grid. Ideal for net-metering, drastically reducing your electricity bills and selling surplus energy back.</p>
+                        </div>
+
+                        <div class="bg-gray-800 p-6 rounded-xl shadow-2xl transition duration-500 hover:bg-gray-700 hover:shadow-red-500/50 hover:shadow-xl border-b-4 border-red-500 group">
+                            <div class="text-red-500 mb-4">
+                                <svg class="w-10 h-10 group-hover:scale-110 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12V6a2 2 0 012-2h4l2-2h4l2 2h4a2 2 0 012 2v6m-6 0v4a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4m-6 0h12"></path></svg>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3 text-white">Off-Grid Systems</h3>
+                            <p class="text-gray-400">Total energy independence. Perfect for remote areas or load-shedding resistance, utilizing robust battery backup solutions.</p>
+                        </div>
+
+                        <div class="bg-gray-800 p-6 rounded-xl shadow-2xl transition duration-500 hover:bg-gray-700 hover:shadow-green-500/50 hover:shadow-xl border-b-4 border-green-500 group">
+                            <div class="text-green-500 mb-4">
+                                <svg class="w-10 h-10 group-hover:scale-110 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10h16V7a4 4 0 00-4-4H8a4 4 0 00-4 4zM12 15h.01M16 11H8"></path></svg>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3 text-white">Hybrid Solutions</h3>
+                            <p class="text-gray-400">The best of both worlds: grid connectivity for efficiency and battery storage for uninterrupted power during outages.</p>
+                        </div>
+                    </div>
+                    <div class="text-center mt-12">
+                         <a href="#" onclick="showPage('contact')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full transition transform hover:scale-105 text-lg shadow-lg shadow-blue-500/30">
+                            Explore Our Packages
+                        </a>
+                    </div>
+                </div>
+
+                <div class="md:grid md:grid-cols-2 gap-12 items-start">
+                    <div class="bg-gray-900 p-8 rounded-xl shadow-2xl border-2 border-gray-700 content-card-hover transform hover:translate-y-[-5px] transition duration-500 mb-8 md:mb-0">
+                        <h3 class="text-3xl font-bold mb-6 text-red-500 border-b border-gray-700 pb-3">Our Trusted Technology Partners</h3>
+                        <p class="text-lg mb-6 text-gray-300">We exclusively use Tier 1 solar panels, inverters, and components from globally recognized brands to ensure maximum lifespan and efficiency for your system.</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-white">
+                                <svg class="w-5 h-5 mr-3 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                **Tier 1 Solar Panels**: High-efficiency output.
+                            </li>
+                            <li class="flex items-center text-white">
+                                <svg class="w-5 h-5 mr-3 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                **Certified Inverters**: Stable and reliable energy conversion.
+                            </li>
+                            <li class="flex items-center text-white">
+                                <svg class="w-5 h-5 mr-3 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                **Robust Warranties**: Peace of mind guaranteed.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-gray-900 p-8 rounded-xl shadow-2xl border-2 border-gray-700 content-card-hover transform hover:translate-y-[-5px] transition duration-500">
+                        <h3 class="text-3xl font-bold mb-6 text-blue-500 border-b border-gray-700 pb-3">Expert Installation & Support</h3>
+                        <p class="text-lg mb-6 text-gray-300">Our certified engineers and installation teams follow international best practices, ensuring your system is installed safely, optimally, and on schedule.</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-white">
+                                <svg class="w-5 h-5 mr-3 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 00-1 1v1a1 1 0 102 0v-1a1 1 0 00-1-1zM15.657 14.243l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm-4.95 2.121a1 1 0 001.414 0l.707-.707a1 1 0 00-1.414-1.414l-.707.707a1 1 0 000 1.414zm-4.95 0l-.707-.707a1 1 0 00-1.414 1.414l.707.707a1 1 0 001.414 0zM3 10a1 1 0 00-1 1v1a1 1 0 102 0v-1a1 1 0 00-1-1zM5.757 15.657a1 1 0 00-1.414 1.414l.707.707a1 1 0 101.414-1.414l-.707-.707z"></path><path fill-rule="evenodd" d="M12 2a1 1 0 00-1 1v2a1 1 0 102 0V3a1 1 0 00-1-1zM9.293 4.293l.707.707a1 1 0 101.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm7.07 7.07l-.707.707a1 1 0 101.414 1.414l.707-.707a1 1 0 00-1.414-1.414zM4.939 12.061l.707-.707a1 1 0 10-1.414-1.414l-.707.707a1 1 0 101.414 1.414zM12 17a1 1 0 00-1 1v2a1 1 0 102 0v-2a1 1 0 00-1-1z"></path></svg>
+                                **Custom Site Surveys**: Tailored design for your location.
+                            </li>
+                            <li class="flex items-center text-white">
+                                <svg class="w-5 h-5 mr-3 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 00-1 1v1a1 1 0 102 0v-1a1 1 0 00-1-1zM15.657 14.243l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm-4.95 2.121a1 1 0 001.414 0l.707-.707a1 1 0 00-1.414-1.414l-.707.707a1 1 0 000 1.414zm-4.95 0l-.707-.707a1 1 0 00-1.414 1.414l.707.707a1 1 0 001.414 0zM3 10a1 1 0 00-1 1v1a1 1 0 102 0v-1a1 1 0 00-1-1zM5.757 15.657a1 1 0 00-1.414 1.414l.707.707a1 1 0 101.414-1.414l-.707-.707z"></path><path fill-rule="evenodd" d="M12 2a1 1 0 00-1 1v2a1 1 0 102 0V3a1 1 0 00-1-1zM9.293 4.293l.707.707a1 1 0 101.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm7.07 7.07l-.707.707a1 1 0 101.414 1.414l.707-.707a1 1 0 00-1.414-1.414zM4.939 12.061l.707-.707a1 1 0 10-1.414-1.414l-.707.707a1 1 0 101.414 1.414zM12 17a1 1 0 00-1 1v2a1 1 0 102 0v-2a1 1 0 00-1-1z"></path></svg>
+                                **Post-Installation Monitoring**: Real-time performance tracking.
+                            </li>
+                            <li class="flex items-center text-white">
+                                <svg class="w-5 h-5 mr-3 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 00-1 1v1a1 1 0 102 0v-1a1 1 0 00-1-1zM15.657 14.243l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm-4.95 2.121a1 1 0 001.414 0l.707-.707a1 1 0 00-1.414-1.414l-.707.707a1 1 0 000 1.414zm-4.95 0l-.707-.707a1 1 0 00-1.414 1.414l.707.707a1 1 0 001.414 0zM3 10a1 1 0 00-1 1v1a1 1 0 102 0v-1a1 1 0 00-1-1zM5.757 15.657a1 1 0 00-1.414 1.414l.707.707a1 1 0 101.414-1.414l-.707-.707z"></path><path fill-rule="evenodd" d="M12 2a1 1 0 00-1 1v2a1 1 0 102 0V3a1 1 0 00-1-1zM9.293 4.293l.707.707a1 1 0 101.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm7.07 7.07l-.707.707a1 1 0 101.414 1.414l.707-.707a1 1 0 00-1.414-1.414zM4.939 12.061l.707-.707a1 1 0 10-1.414-1.414l-.707.707a1 1 0 101.414 1.414zM12 17a1 1 0 00-1 1v2a1 1 0 102 0v-2a1 1 0 00-1-1z"></path></svg>
+                                **Dedicated Customer Service**: Prompt support for any query.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="text-center bg-gray-800 p-8 rounded-xl shadow-2xl border-4 border-blue-600/50">
+                    <h3 class="text-4xl font-extrabold text-white mb-4">Ready to Go Solar?</h3>
+                    <p class="text-xl text-white/90 mb-6">Take the first step towards massive savings and uninterrupted power.</p>
+                    <button class="solar-pulse bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 rounded-full shadow-red-500/50 transition transform hover:scale-105 text-lg" onclick="showPage('contact')">
+                        Get Your FREE Quote Today!
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="dashboard" class="hidden py-16 px-4 max-w-7xl mx-auto">
+            <h2 class="text-4xl font-extrabold mb-12 text-center text-blue-500">Real-Time System Dashboard</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-800 p-8 rounded-xl shadow-2xl text-center transition duration-300 hover:bg-gray-700 hover:shadow-green-500/50 hover:shadow-lg border-b-4 border-transparent hover:border-green-500">
+                    <h3 class="text-2xl font-bold mb-4 text-green-400">Current Power Output</h3>
+                    <p class="text-6xl font-extrabold text-white mb-2">12.5 <span class="text-3xl font-normal text-green-400">kW</span></p>
+                    <p class="text-gray-400">Live generation data</p>
+                </div>
+                <div class="bg-gray-800 p-8 rounded-xl shadow-2xl text-center transition duration-300 hover:bg-gray-700 hover:shadow-blue-500/50 hover:shadow-lg border-b-4 border-transparent hover:border-blue-500">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-400">Lifetime Savings</h3>
+                    <p class="text-6xl font-extrabold text-white mb-2">$45,230</p>
+                    <p class="text-gray-400">Total cost reduction</p>
+                </div>
+                <div class="bg-gray-800 p-8 rounded-xl shadow-2xl text-center transition duration-300 hover:bg-gray-700 hover:shadow-red-500/50 hover:shadow-lg border-b-4 border-transparent hover:border-red-500">
+                    <h3 class="text-2xl font-bold mb-4 text-red-400">System Health</h3>
+                    <p class="text-6xl font-extrabold text-white mb-2">98<span class="text-3xl font-normal text-red-400">%</span></p>
+                    <p class="text-gray-400">Overall efficiency</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="reports" class="hidden py-16 px-4 max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center text-blue-500">Monthly Performance Summary</h2>
+            <div class="bg-gray-800 rounded-xl shadow-2xl overflow-hidden">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-700">
+                        <tr>
+                            <th class="py-4 px-6 text-gray-300">Month</th>
+                            <th class="py-4 px-6 text-gray-300">Energy Generated (kWh)</th>
+                            <th class="py-4 px-6 text-gray-300">Savings ($)</th>
+                            <th class="py-4 px-6 text-gray-300">Efficiency (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-t border-gray-600 hover:bg-gray-700 transition">
+                            <td class="py-4 px-6">January</td>
+                            <td class="py-4 px-6">450</td>
+                            <td class="py-4 px-6">180</td>
+                            <td class="py-4 px-6">95</td>
+                        </tr>
+                        <tr class="border-t border-gray-600 hover:bg-gray-700 transition">
+                            <td class="py-4 px-6">February</td>
+                            <td class="py-4 px-6">520</td>
+                            <td class="py-4 px-6">208</td>
+                            <td class="py-4 px-6">97</td>
+                        </tr>
+                        <tr class="border-t border-gray-600 hover:bg-gray-700 transition">
+                            <td class="py-4 px-6">March</td>
+                            <td class="py-4 px-6">480</td>
+                            <td class="py-4 px-6">192</td>
+                            <td class="py-4 px-6">96</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="about" class="hidden py-16 px-4 max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center text-blue-500">Our Commitment to Clean Energy</h2>
+            <div class="md:flex gap-12 items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <p class="text-lg mb-6 text-gray-300">
+                        At **Master Solar System**, we are dedicated alternate energy professionals committed to revolutionizing the way the world harnesses renewable power. With over a decade of expertise in solar technology, we provide cutting-edge solutions that ensure sustainability, reliability, and cost-efficiency for homes and businesses alike.
+                    </p>
+                    <p class="text-lg mb-6 text-gray-300">
+                        Our mission is to accelerate the transition to clean energy by delivering high-performance solar systems that integrate seamlessly with modern infrastructure. We prioritize **innovation, quality, and environmental stewardship** to create a brighter, greener future for generations to come.
+                    </p>
+                    <a href="#" onclick="showPage('contact')" class="text-red-500 font-semibold hover:text-red-400 transition inline-flex items-center">
+                        Speak to an Expert 
+                        <svg class="ml-2 w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" fill-rule="evenodd"></path></svg>
+                    </a>
+                </div>
+                
+                <div class="md:w-1/2 relative p-2 bg-gray-800 rounded-xl shadow-2xl border-4 border-blue-500/50">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" 
+                        alt="Master Solar System Logo/Image" 
+                        class="rounded-lg w-full h-auto object-cover transition transform hover:scale-[1.02] duration-500"
+                    >
+                    <div class="absolute inset-0 bg-blue-500/10 mix-blend-multiply pointer-events-none"></div>
+                </div>
+            </div>
+
+            <div class="mt-20">
+                <h3 class="text-3xl font-bold mb-8 text-red-500 text-center border-b border-gray-700 pb-4">Our Visionaries & Experts</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div class="p-4 bg-gray-800 rounded-xl shadow-lg border-b-4 border-blue-500 transform hover:scale-105 transition duration-300">
+                        <img src="{{ url_for('static', filename='images/13.png') }}" alt="Team Member 1" class="w-32 h-32 object-cover rounded-full mx-auto mb-4 border-2 border-red-500">
+                        <p class="font-bold text-white">Alexander James</p>
+                        <p class="text-sm text-blue-400">Chief Project Engineer</p>
+                    </div>
+                    <div class="p-4 bg-gray-800 rounded-xl shadow-lg border-b-4 border-blue-500 transform hover:scale-105 transition duration-300">
+                        <img src="{{ url_for('static', filename='images/14.png') }}" alt="Team Member 2" class="w-32 h-32 object-cover rounded-full mx-auto mb-4 border-2 border-red-500">
+                        <p class="font-bold text-white">Olivia Grace</p>
+                        <p class="text-sm text-blue-400">Operations Manager</p>
+                    </div>
+                    <div class="p-4 bg-gray-800 rounded-xl shadow-lg border-b-4 border-blue-500 transform hover:scale-105 transition duration-300">
+                        <img src="{{ url_for('static', filename='images/11.png') }}" alt="Team Member 3" class="w-32 h-32 object-cover rounded-full mx-auto mb-4 border-2 border-red-500">
+                        <p class="font-bold text-white">Oliver Thomas</p>
+                        <p class="text-sm text-blue-400">Lead Solar Consultant</p>
+                    </div>
+                    <div class="p-4 bg-gray-800 rounded-xl shadow-lg border-b-4 border-blue-500 transform hover:scale-105 transition duration-300">
+                        <img src="{{ url_for('static', filename='images/12.png') }}" alt="Team Member 4" class="w-32 h-32 object-cover rounded-full mx-auto mb-4 border-2 border-red-500">
+                        <p class="font-bold text-white">Amelia Jane</p>
+                        <p class="text-sm text-blue-400">Customer Success Lead</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 p-6 bg-gray-800 rounded-xl shadow-2xl border-t-4 border-green-500">
+                <h3 class="text-2xl font-bold mb-6 text-green-400 text-center">Certified & Trustworthy Partners</h3>
+                <div class="flex flex-wrap justify-around items-center space-x-4">
+                    <span class="text-lg font-bold text-gray-500 border-r border-gray-700 pr-4">ISO 9001</span>
+                    <span class="text-lg font-bold text-gray-500 border-r border-gray-700 pr-4">Tier 1 Partner</span>
+                    <span class="text-lg font-bold text-gray-500 border-r border-gray-700 pr-4">German Tech</span>
+                    <span class="text-lg font-bold text-gray-500">Local Chamber</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="hidden py-16 px-4 max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center text-blue-500">Contact Us for a FREE Consultation</h2>
+            
+            <p class="text-sm text-gray-500 mb-6 text-center">
+                <a href="#" onclick="showPage('home'); return false;" class="hover:text-red-500">Home</a> / 
+                <span class="text-blue-500 font-medium">Get a Quote</span>
+            </p>
+
+            <form class="bg-gray-800 p-8 rounded-xl shadow-2xl border border-blue-600/50">
+                <div class="mb-6">
+                    <label for="name" class="block text-gray-300 mb-2">Name</label>
+                    <input type="text" id="name" class="w-full p-3 bg-gray-700 rounded-lg text-white border border-gray-600 focus:border-red-500 focus:ring-2 focus:ring-red-500/50 outline-none transition" placeholder="Your Full Name" required>
+                </div>
+                <div class="mb-6">
+                    <label for="email" class="block text-gray-300 mb-2">Email</label>
+                    <input type="email" id="email" class="w-full p-3 bg-gray-700 rounded-lg text-white border border-gray-600 focus:border-red-500 focus:ring-2 focus:ring-red-500/50 outline-none transition" placeholder="your.email@example.com" required>
+                </div>
+                
+                <div class="mb-6">
+                    <label for="system-size" class="block text-gray-300 mb-2">System Size Interest</label>
+                    <select id="system-size" class="w-full p-3 bg-gray-700 rounded-lg text-white border border-gray-600 focus:border-red-500 focus:ring-2 focus:ring-red-500/50 outline-none transition" required>
+                        <option value="" disabled selected>Select Your Required Size (kW)</option>
+                        <option value="5">1kW - 5kW (Small Home)</option>
+                        <option value="10">5kW - 10kW (Medium Home)</option>
+                        <option value="20">10kW - 20kW (Large Home/Small Commercial)</option>
+                        <option value="50">20kW+ (Commercial/Industrial)</option>
+                    </select>
+                </div>
+                
+                <div class="mb-6">
+                    <label for="message" class="block text-gray-300 mb-2">Message</label>
+                    <textarea id="message" rows="5" class="w-full p-3 bg-gray-700 rounded-lg text-white border border-gray-600 focus:border-red-500 focus:ring-2 focus:ring-red-500/50 outline-none transition" placeholder="Tell us about your solar energy needs..." required></textarea>
+                </div>
+                <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-lg transition transform hover:scale-[1.01] shadow-lg shadow-red-500/30">
+                    Get Your Personalized Quote
+                </button>
+            </form>
+            
+            <div class="mt-12">
+                <h3 class="text-3xl font-bold mb-6 text-red-500 text-center">Find Our Office</h3>
+
+                <div class="md:grid md:grid-cols-2 gap-8">
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-2xl mb-8 md:mb-0 border-l-4 border-red-500">
+                        <h4 class="text-xl font-bold mb-4 text-white">Head Office Details</h4>
+                        <div class="space-y-3">
+                            <p class="flex items-start text-gray-300"><svg class="w-5 h-5 mr-3 mt-1 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path></svg> 123 Solar Blvd, Energy City, Karachi, 75000</p>
+                            <p class="flex items-center text-gray-300"><svg class="w-5 h-5 mr-3 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74A1 1 0 0118 16.847V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path></svg> <a href="tel:+923xxxxxxxxx" class="hover:text-red-500">+92 3XX XXX XXXX</a></p>
+                            <p class="flex items-center text-gray-300"><svg class="w-5 h-5 mr-3 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path></svg> <a href="mailto:info@mastersolar.com" class="hover:text-red-500">info@mastersolar.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl overflow-hidden shadow-2xl border-4 border-blue-500/50">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12345.678901234567!2d67.012345!3d24.861462!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDQ5JzQxLjIiTiA2N8KwMDAnNDQuMiJF!5e0!3m2!1sen!2s!4v1635072000000!5m2!1sen!2s" 
+                            width="100%" 
+                            height="300" 
+                            style="border:0; filter: grayscale(100%) invert(92%) contrast(83%);" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 mt-16 pt-10 pb-6 border-t-2 border-transparent flow-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-3xl font-extrabold text-white mb-2"><span class="text-blue-500">Master</span> Solar</div>
+                    <p class="text-sm text-white-400 border-l-2 border-blue-500 pl-2">Alternate Energy Professionals</p>
+                    <p class="text-xs mt-4 text-white-500">Powering a sustainable future with reliable solar technology.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="showPage('home')" class="text-white-400 hover:text-red-500 transition text-sm">Home</a></li>
+                        <li><a href="#" onclick="showPage('dashboard')" class="text-white-400 hover:text-red-500 transition text-sm">System Dashboard</a></li>
+                        <li><a href="#" onclick="showPage('reports')" class="text-white-400 hover:text-red-500 transition text-sm">Performance Reports</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="showPage('about')" class="text-white-400 hover:text-red-500 transition text-sm">About Us</a></li>
+                        <li><a href="#" onclick="showPage('contact')" class="text-white-400 hover:text-red-500 transition text-sm">Contact Support</a></li>
+                        <li><a href="#" class="text-white-400 hover:text-red-500 transition text-sm">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Get In Touch</h4>
+                    <p class="text-sm text-white-400 mb-2">123 Solar Blvd, Energy City, 75000</p>
+                    <p class="text-sm text-white-400 mb-2"><a href="mailto:info@mastersolar.com" class="hover:text-red-500 transition">info@mastersolar.com</a></p>
+                    <p class="text-sm text-white-400"><a href="tel:+923xxxxxxxxx" class="hover:text-red-500 transition font-medium">+92 3XX XXX XXXX</a></p>
+                    
+                    <div class="flex space-x-4 mt-4">
+                        <a href="https://www.facebook.com/" target="_blank" class="text-gray-400 hover:text-blue-500 transition" aria-label="Facebook">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.35c0 .732.593 1.325 1.325 1.325h11.493v-9.294h-3.13v-3.626h3.13v-2.19c0-3.1 1.894-4.787 4.659-4.787 1.325 0 2.464.099 2.793.143v3.235h-1.921c-1.503 0-1.795.717-1.795 1.77v2.32h3.626l-.47 3.626h-3.156v9.294h6.111c.732 0 1.325-.593 1.325-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/" target="_blank" class="text-gray-400 hover:text-red-600 transition" aria-label="YouTube">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-1.071-.3-4.223-.524-7.615-.524s-6.544.224-7.615.524c-1.187.332-1.961 1.106-2.293 2.293-.3 1.071-.524 4.223-.524 7.615s.224 6.544.524 7.615c.332 1.187 1.106 1.961 2.293 2.293 1.071.3 4.223.524 7.615.524s6.544-.224 7.615-.524c1.187-.332 1.961-1.106 2.293-2.293.3-1.071.524-4.223.524-7.615s-.224-6.544-.524-7.615c-.332-1.187-1.106-1.961-2.293-2.293zM10.32 15.187v-6.374l5.37 3.187-5.37 3.187z"/></svg>
+                        </a>
+                        <a href="https://www.tiktok.com/" target="_blank" class="text-gray-400 hover:text-black transition" aria-label="TikTok">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.532 0C12.399 0 12 0 12 0v5.803C12 5.803 9.408 6.002 8 8.026c-1.258 1.838-.17 4.908 2.053 5.922 1.583.738 3.55 0 3.55 0v3.468c0 1.053-.895 1.956-1.948 1.956-1.053 0-1.956-.903-1.956-1.956v-3.468c0 0-2.399-.199-3.793 2.285-1.527 2.65-.17 7.026 3.013 7.026 1.838 0 3.14-.991 3.55-2.053.41-1.053 0-2.053 0-3.14h3.793c1.99 0 3.55-1.583 3.55-3.55V8.026c0-2.903-2.399-5.239-5.399-5.239-3.001 0-5.399 2.336-5.399 5.239v3.14c0 .895-.747 1.642-1.642 1.642-1.583 0-2.33-1.74-2.33-1.74V4.545c0-1.053.895-1.956 1.956-1.956h6.375z"/></svg>
+                        </a>
+                        <a href="https://wa.me/923xxxxxxxxx" target="_blank" class="text-gray-400 hover:text-green-500 transition" aria-label="WhatsApp">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.001 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm4.721 16.516c-.234.394-1.353.447-1.353.447-1.02.046-1.89-.526-2.058-.694-1.127-.57-2.313-1.267-3.052-1.914-.543-.473-1.023-1.002-1.39-1.564-.492-.748-.82-1.563-.95-2.26-.067-.367-.24-1.077-.24-1.728s.45-1.042.66-1.266c.211-.225.568-.42.923-.42s.675.05.975.75c.3.7.8 1.4.95 1.55s.31.22.56.22c.25 0 .37-.15.49-.28.12-.13.56-1.29.69-1.55.13-.26.26-.35.49-.35.23 0 1.48.56 1.76.79.28.23.49.69.49 1.4s-.37 1.34-.49 1.47c-.12.13-.24.23-.49.49l-.24.24c-.23.23-.49.34-.49.57s.0.45.23.69c.23.23.56.56.81.81.25.25.5.49.56.74.06.25.04.49-.07.72-.1.23-.48.9-.65 1.05z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 border-t border-gray-700 pt-4 text-center">
+                <p class="text-sm text-white-500">© <span id="current-year"></span> Master Solar System. All Rights Reserved. | Designed for Speed and Sustainability</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/home.js') }}"></script>
+</body>
+</html>

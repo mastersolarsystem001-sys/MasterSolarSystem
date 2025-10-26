@@ -1,0 +1,165 @@
+/* ------------------------------------ */
+/* BASE & THEME */
+/* ------------------------------------ */
+body { 
+    background-color: #0F172A; /* Deeper Dark Blue/Black for high-tech look */
+    color: #E2E8F0; /* Off-white text */
+    font-family: sans-serif;
+}
+
+/* ------------------------------------ */
+/* Custom Animations & Keyframes */
+/* ------------------------------------ */
+
+/* Hover Effect for Service Cards (Used on Home) */
+.group:hover .border-b-4 {
+    animation: pulse-glow 1s infinite alternate; /* Subtle breathing effect */
+}
+
+/* Keyframes for the Subtle Pulse Glow */
+@keyframes pulse-glow {
+    0% {
+        box-shadow: 0 0 0px rgba(71, 162, 250, 0); /* No glow initially */
+    }
+    100% {
+        box-shadow: 0 0 10px rgba(71, 162, 250, 0.4), 0 0 20px rgba(71, 162, 250, 0.2); /* Soft blue glow */
+    }
+}
+
+/* Energy Flow Line (Header/Footer Border) - NOW UNIFIED BLUE */
+@keyframes energyFlow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+.flow-border {
+    /* UNIFIED BLUE GRADIENT for clean, professional look */
+    background: linear-gradient(90deg, #0F172A, #4C8BF5, #0F172A); 
+    background-size: 200% 100%;
+    animation: energyFlow 5s linear infinite;
+}
+
+/* Subtle 3D Card Lift on Hover */
+.content-card-hover {
+    transition: all 0.5s ease;
+}
+.content-card-hover:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 0, 0, 0.3); /* Stronger shadow with a red hint */
+    transform: translateY(-8px) scale(1.01); /* Thora zyada lift effect */
+}
+
+/* Active Link Styling (Used in Navigation) */
+.active-link {
+    color: #EF4444 !important; /* Red-500 */
+    border-bottom: 2px solid #3B82F6 !important; /* Blue-500 underline */
+}
+
+/* --- UPDATED KPI CARD GLOW EFFECT (Simplification & Lift) --- */
+
+.kpi-card-glow {
+    transition: all 0.5s ease; /* Tailwind's duration-300 ko support karega */
+    /* Remove background-color here, use Tailwind's bg-gray-800 for consistency */
+    
+    /* Variables ko bhi hata dein agar sirf Tailwind colors use kar rahe hain */
+}
+
+/* Hover par lift aur darker background effect (graish look) */
+/*.kpi-card-glow:hover {
+    /*transform: translateY(-4px); /* Thora sa lift (jaisa aapko pasand hai) */
+    
+    /* Graish look ke liye Tailwind class hi use kar lete hain */
+    /* background-color: #2c3e50; /* Tailwind bg-gray-700 se thora zyada dark shade */
+    
+    /* General shadow/glow control Tailwind classes ko karne den. */
+    /*box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4); /* Basic dark shadow for depth */
+/*}
+
+/* Specific Color Overrides (Ab zaroorat nahin, Tailwind classes border aur shadow control kar rahi hain) */
+/* Aap in blocks ko style.css mein se hata sakte hain:
+.kpi-card-blue, .kpi-card-blue:hover, 
+.kpi-card-red, .kpi-card-red:hover,
+.kpi-card-dark, .kpi-card-dark:hover, 
+.kpi-card-green, .kpi-card-green:hover
+*/
+
+
+
+/* --- Specific Color Overrides (Line Colors) --- */
+
+/* Blue Card: TOTAL GENERATION */
+.kpi-card-blue { --solid-line-color: #3B82F6; } 
+.kpi-card-blue:hover { --subtle-glow-color: rgba(59, 130, 246, 0.3); }
+
+/* Red Card: TOTAL LOAD CONNECTED / System Health (Example: 98% card) */
+.kpi-card-red { --solid-line-color: #EF4444; } 
+.kpi-card-red:hover { --subtle-glow-color: rgba(239, 68, 68, 0.3); }
+
+/* Dark Card: TOTAL SAVINGS (Agar aap isko neutral rakhna chahte hain) */
+.kpi-card-dark { --solid-line-color: #9CA3AF; } 
+.kpi-card-dark:hover { --subtle-glow-color: rgba(156, 163, 175, 0.3); }
+
+/* Green Card: DEVICES ONLINE */
+.kpi-card-green { --solid-line-color: #10B981; } 
+.kpi-card-green:hover { --subtle-glow-color: rgba(16, 185, 129, 0.3); }
+
+/* --- DEVICE MONITORING CARD STYLING --- */
+
+.device-card {
+    /* Basic look and transition */
+    transition: all 0.3s ease; 
+    border-bottom: 4px solid transparent; /* Bottom solid line ke liye space */
+    color: #f3f4f6; /* Ensure text is light */
+}
+
+/* 1. Base Hover Effect (Lift + Darker Background) */
+.device-card:hover {
+    transform: translateY(-2px); /* Halka sa lift */
+    background-color: #2c3e50; /* Thoda darker shade on hover */
+}
+
+/* 2. Styling based on ON/OFF Status */
+
+/* Inactive (OFF) Devices: Thoda aur dark background, jaisa aapki dark theme mein acha lagega */
+.device-card.is-off {
+    background-color: #1f2937; /* Even darker gray for OFF state */
+}
+
+.device-card.is-on {
+    /* Yeh line add karein agar aap chahte hain ki ON cards non-hover mein bhi halka green border dikhaein */
+    border-bottom-color: rgba(16, 185, 129, 0.4); /* Thoda transparent green-500 */
+}
+
+
+/* 3. Hover Glow for ON devices (Green Line) */
+.device-card.is-on:hover {
+    /* Green solid line effect */
+    border-bottom-color: #10b981; /* Tailwind green-500 */
+    
+    /* Subtle Box-Shadow/Glow */
+    box-shadow: 
+        /* Bottom Glow (Green) */
+        0 8px 10px -5px rgba(16, 185, 129, 0.6),
+        /* General shadow for lift */
+        0 4px 8px rgba(0, 0, 0, 0.4); 
+}
+
+/* 4. Hover Glow for OFF devices (Red Line) */
+.device-card.is-off:hover {
+    /* Red solid line effect for OFF status */
+    border-bottom-color: #ef4444; /* Tailwind red-500 */
+    
+    /* Subtle Box-Shadow/Glow (Red) */
+    box-shadow: 
+        0 8px 10px -5px rgba(239, 68, 68, 0.6),
+        0 4px 8px rgba(0, 0, 0, 0.4); 
+}
+
+
+
+
+/* ------------------------------------ */
+/* Responsive Nav Fix (Tailwind Overrides) */
+/* ------------------------------------ */
+.nav-menu { display: none; }
+@media (min-width: 768px) { .nav-menu { display: flex; } }
+.hamburger { display: block; }
+@media (min-width: 768px) { .hamburger { display: none; } }

@@ -1,0 +1,79 @@
+/* ------------------------------------ */
+/* Home Page Specific Styles (Hero) */
+/* ------------------------------------ */
+
+/* Slideshow Specific CSS */
+.slide { 
+    display: none; 
+    opacity: 0; /* Important for the fade effect in JS */
+}
+.slide.active { 
+    display: block;
+    opacity: 1;
+}
+.slide { 
+    transition: opacity 0.5s ease-in-out; /* Enable smooth transition */
+}
+
+.slide-1 {
+    /* Pathing: .css file se ek level upar jao (../) phir images folder mein */
+    background-image: url('../images/1.png');
+}
+
+.slide-2 {
+    background-image: url('../images/2.png');
+}
+
+.slide-3 {
+    background-image: url('../images/3.png');
+}
+
+.slide-4 {
+    background-image: url('../images/4.png');
+}
+
+
+/* Solar Pulse (Hero CTA Button) */
+@keyframes solarPulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 115, 255, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(204, 0, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(204, 0, 0, 0); }
+}
+.solar-pulse {
+    animation: solarPulse 2s infinite;
+}
+
+/* Hero Container Subtle Pulse Glow */
+@keyframes subtleGlow {
+    0% { box-shadow: 0 0 10px rgba(0, 71, 171, 0.5); }
+    50% { box-shadow: 0 0 20px rgba(0, 71, 171, 0.8), 0 0 5px rgba(204, 0, 0, 0.5); }
+    100% { box-shadow: 0 0 10px rgba(0, 71, 171, 0.5); }
+}
+.hero-subtle-glow {
+    border: 1px solid rgba(0, 71, 171, 0.5);
+    animation: subtleGlow 4s ease-in-out infinite alternate;
+}
+
+/* Particle Animation (Highly Visible, Subtle Movement) */
+.solar-field {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    opacity: 0.2; 
+}
+.particle {
+    position: absolute;
+    background: #FFFFFF; /* Bright White */
+    border-radius: 50%;
+    animation: moveParticle linear infinite;
+}
+
+@keyframes moveParticle {
+    /* Particles rise from the bottom (like energy) */
+    0% { transform: translate(var(--x), 100vh); opacity: 0; }
+    30% { opacity: 0.8; }
+    100% { transform: translate(var(--x), -5vh); opacity: 0; }
+}

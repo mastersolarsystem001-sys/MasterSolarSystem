@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Solar System - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"> 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+
+<script>
+    const LOTTIE_SPLASH_PATH = "{{ url_for('static', filename='js/splash_animatioin.json') }}";
+</script>
+
+</head>
+<style>
+
+    .dashboard-nav-border {
+        border-bottom: 4px solid red;
+    }
+</style>
+
+</head>
+
+<body class="font-sans flex flex-col min-h-screen">
+
+<style>
+    /* Full-screen overlay CSS */
+    #splash-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #ffffff; /* Dark background jo aapki website se match kare */
+        z-index: 9999; /* Sabse upar rahe */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: opacity 0.5s ease-out; /* Fading effect ke liye */
+    }
+    #lottie-container {
+        width: 300px; /* Animation ka size set karein */
+        height: 300px;
+    }
+</style>
+
+<div id="splash-overlay">
+    <div id="lottie-container"></div>
+</div>    
+    
+    <nav class="sticky top-0 bg-gray-900/90 backdrop-blur-sm shadow-2xl z-50 border-b-2 border-transparent flow-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="{{ url_for('home') }}" class="flex items-center cursor-pointer transition transform hover:scale-105">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Master Solar System Logo" class="w-10 h-10 mr-3 rounded-full object-cover border-2 border-blue-500 transition duration-300 hover:border-red-500 shadow-lg">
+                    <div class="text-3xl font-extrabold text-white"><span class="text-blue-500">Master</span> Solar System</div>
+                </a>
+                
+                <div class="nav-menu hidden md:flex flex-grow justify-center space-x-8 items-center">
+                    
+                    <a href="{{ url_for('home') }}" class="text-gray-300 font-semibold hover:text-red-500 transition border-b-2 border-transparent hover:border-blue-500 pb-1">Home</a>
+                    
+                    <a href="{{ url_for('dashboard') }}" class="text-gray-300 font-semibold hover:text-red-500 transition border-b-2 border-transparent hover:border-blue-500 pb-1">Dashboard</a>
+                    
+                    <!-- <a href="{{ url_for('reports') }}" class="text-gray-300 font-semibold hover:text-red-500 transition border-b-2 border-transparent hover:border-blue-500 pb-1">Reports</a>
+
+                    <a href="{{ url_for('historical_data') }}" class="text-gray-300 font-semibold hover:text-red-500 transition border-b-2 border-transparent hover:border-blue-500 pb-1">Historical Data</a> -->
+
+                    <a href="{{ url_for('about_us') }}" class="text-gray-300 font-semibold hover:text-red-500 transition border-b-2 border-transparent hover:border-blue-500 pb-1">About</a>
+                    
+                    <a href="{{ url_for('contact') }}" class="bg-red-600 px-4 py-2 rounded-full font-bold hover:bg-red-700 transition">Contact</a>
+                </div>
+                
+                <div class="hamburger md:hidden">
+                    <button onclick="toggleMenu()" class="text-blue-400 hover:text-red-500">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="mobile-menu" class="hidden md:hidden bg-gray-900 px-4 pb-4 space-y-2">
+                <a href="{{ url_for('home') }}" class="block py-2 text-white font-medium hover:text-blue-500 border-l-4 border-transparent hover:border-red-500 pl-4 transition">Home</a>
+                <a href="{{ url_for('dashboard') }}" class="block py-2 text-white font-medium hover:text-blue-500 border-l-4 border-transparent hover:border-red-500 pl-4 transition">Dashboard</a>
+                <a href="{{ url_for('reports') }}" class="block py-2 text-white font-medium hover:text-blue-500 border-l-4 border-transparent hover:border-red-500 pl-4 transition">Reports</a>
+                <a href="{{ url_for('historical_data') }}" class="block py-2 text-white font-medium hover:text-blue-500 border-l-4 border-transparent hover:border-red-500 pl-4 transition">Historical Data</a>
+                <a href="{{ url_for('about_us') }}" class="block py-2 text-white font-medium hover:text-blue-500 border-l-4 border-transparent hover:border-red-500 pl-4 transition">About</a>
+                <a href="{{ url_for('contact') }}" class="block py-2 text-white font-medium hover:text-blue-500 border-l-4 border-transparent hover:border-red-500 pl-4 transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow py-8 px-4 max-w-screen-2xl mx-auto w-full"">
+        <h1 class="text-3xl font-bold mb-6 text-white border-b border-gray-700 pb-2">System Dashboard <span class="text-sm font-normal text-gray-400 ml-3">8:29:44 PM</span></h1>
+
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+            
+            <div class="bg-gray-800 p-6 rounded-xl text-white shadow-2xl kpi-card-glow kpi-card-blue 
+                border-b-4 border-transparent hover:border-blue-500 hover:shadow-blue-500/50 hover:shadow-lg transition duration-300">
+                <p class="text-lg font-semibold text-center text-blue-400 mb-2"><b>TOTAL GENERATION</b></p>
+                <div class="text-center">
+                    <h2 id="total-generation" class="text-5xl font-extrabold text-white">68.67 <span class="text-2xl font-semibold text-blue-400">kWh</span></h2>
+                </div>
+                <p class="text-sm text-center text-gray-400 mt-2">Life-Time Solar Energy</p>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-xl text-white shadow-2xl kpi-card-glow kpi-card-red
+                border-b-4 border-transparent hover:border-red-500 hover:shadow-red-500/50 hover:shadow-lg transition duration-300">
+                <p class="text-lg font-semibold text-center text-red-400 mb-2"><b>TOTAL LOAD CONNECTED</b></p>
+                <div class="text-center">
+                    <h2 id="total-load" class="text-5xl font-extrabold text-white">194.96 <span class="text-2xl font-semibold text-red-400">kW</span></h2>
+                </div>
+                <p class="text-sm text-center text-gray-400 mt-2">Current Power Consumption</p>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-xl text-white shadow-2xl kpi-card-glow kpi-card-dark 
+                border-b-4 border-transparent hover:border-yellow-500 hover:shadow-yellow-500/50 hover:shadow-lg transition duration-300">
+                <p class="text-lg font-semibold text-center text-yellow-400 mb-2"><b>TOTAL SAVINGS</b></p>
+                <div class="text-center">
+                    <h2 id="total-savings" class="text-5xl font-extrabold text-white">$3,433.41</h2>
+                </div>
+                <p class="text-sm text-center text-gray-400 mt-2">Estimated Cost Savings</p>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-xl text-white shadow-2xl kpi-card-glow kpi-card-green
+                border-b-4 border-transparent hover:border-green-500 hover:shadow-green-500/50 hover:shadow-lg transition duration-300">
+                <p class="text-lg font-semibold text-center text-green-400 mb-2"><b>DEVICES ONLINE</b></p>
+                <div class="text-center">
+                    <h2 id="devices-online" class="text-5xl font-extrabold text-white">82 / 100</h2>
+                </div>
+                <p class="text-sm text-center text-gray-400 mt-2">Active Devices / Total Devices</p>
+            </div>
+        </div>
+    
+
+        <h2 class="text-xl font-bold mb-4 text-white">Device Monitoring Grid (<span id="total-devices-count"></span> Devices)</h2>
+
+        <div class="flex justify-end items-center mb-4 space-x-2">
+            <button id="batch-control-btn" class="bg-blue-600 text-white font-semibold py-1.5 px-4 rounded-md text-sm hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                Batch Settings (<span id="selected-count">0</span>)
+            </button>
+            <input type="text" 
+                id="device-search" 
+                placeholder="Search Device or Room..." 
+                class="
+                    w-64 p-2 text-sm rounded-md shadow-lg 
+                    
+                    /* Dark Theme Look */
+                    bg-gray-700 text-white 
+                    border border-gray-600 
+                    
+                    /* Modern Focus Effect */
+                    focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+                    
+                    transition duration-150
+                ">
+        </div>
+
+        <div class="col-span-12 md:col-span-3 lg:col-span-2 flex justify-end">
+            <button type="button" class="btn btn-primary w-full md:w-auto" data-bs-toggle="modal" data-bs-target="#addDeviceModal">
+                <i class="fas fa-plus-circle me-2"></i> Add Device
+            </button>
+        </div>   
+
+        <div id="device-grid-container" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+
+            <div id="dashboard-loader" class="text-center py-10 col-span-5 flex flex-col items-center justify-center" style="display: none;">
+                <div id="dashboard-lottie-container" style="width: 150px; height: 150px;"></div>
+                <p class="text-gray-400 mt-2">Loading devices...</p>
+            </div>
+        </div>
+
+    </main>
+    
+    <footer class="bg-gray-900 mt-16 pt-10 pb-6 border-t-2 border-transparent flow-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-3xl font-extrabold text-white mb-2"><span class="text-blue-500">Master</span> Solar</div>
+                    <p class="text-sm text-white-400 border-l-2 border-blue-500 pl-2">Alternate Energy Professionals</p>
+                    <p class="text-xs mt-4 text-white-500">Powering a sustainable future with reliable solar technology.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="showPage('home')" class="text-white-400 hover:text-red-500 transition text-sm">Home</a></li>
+                        <li><a href="#" onclick="showPage('dashboard')" class="text-white-400 hover:text-red-500 transition text-sm">System Dashboard</a></li>
+                        <li><a href="#" onclick="showPage('reports')" class="text-white-400 hover:text-red-500 transition text-sm">Performance Reports</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="showPage('about')" class="text-white-400 hover:text-red-500 transition text-sm">About Us</a></li>
+                        <li><a href="#" onclick="showPage('contact')" class="text-white-400 hover:text-red-500 transition text-sm">Contact Support</a></li>
+                        <li><a href="#" class="text-white-400 hover:text-red-500 transition text-sm">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Get In Touch</h4>
+                    <p class="text-sm text-white-400 mb-2">123 Solar Blvd, Energy City, 75000</p>
+                    <p class="text-sm text-white-400 mb-2"><a href="mailto:info@mastersolar.com" class="hover:text-red-500 transition">info@mastersolar.com</a></p>
+                    <p class="text-sm text-white-400"><a href="tel:+923xxxxxxxxx" class="hover:text-red-500 transition font-medium">+92 3XX XXX XXXX</a></p>
+                    
+                    <div class="flex space-x-4 mt-4">
+                        <a href="https://www.facebook.com/" target="_blank" class="text-gray-400 hover:text-blue-500 transition" aria-label="Facebook">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.35c0 .732.593 1.325 1.325 1.325h11.493v-9.294h-3.13v-3.626h3.13v-2.19c0-3.1 1.894-4.787 4.659-4.787 1.325 0 2.464.099 2.793.143v3.235h-1.921c-1.503 0-1.795.717-1.795 1.77v2.32h3.626l-.47 3.626h-3.156v9.294h6.111c.732 0 1.325-.593 1.325-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/" target="_blank" class="text-gray-400 hover:text-red-600 transition" aria-label="YouTube">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-1.071-.3-4.223-.524-7.615-.524s-6.544.224-7.615.524c-1.187.332-1.961 1.106-2.293 2.293-.3 1.071-.524 4.223-.524 7.615s.224 6.544.524 7.615c.332 1.187 1.106 1.961 2.293 2.293 1.071.3 4.223.524 7.615.524s6.544-.224 7.615-.524c1.187-.332 1.961-1.106 2.293-2.293.3-1.071.524-4.223.524-7.615s-.224-6.544-.524-7.615c-.332-1.187-1.106-1.961-2.293-2.293zM10.32 15.187v-6.374l5.37 3.187-5.37 3.187z"/></svg>
+                        </a>
+                        <a href="https://www.tiktok.com/" target="_blank" class="text-gray-400 hover:text-black transition" aria-label="TikTok">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.532 0C12.399 0 12 0 12 0v5.803C12 5.803 9.408 6.002 8 8.026c-1.258 1.838-.17 4.908 2.053 5.922 1.583.738 3.55 0 3.55 0v3.468c0 1.053-.895 1.956-1.948 1.956-1.053 0-1.956-.903-1.956-1.956v-3.468c0 0-2.399-.199-3.793 2.285-1.527 2.65-.17 7.026 3.013 7.026 1.838 0 3.14-.991 3.55-2.053.41-1.053 0-2.053 0-3.14h3.793c1.99 0 3.55-1.583 3.55-3.55V8.026c0-2.903-2.399-5.239-5.399-5.239-3.001 0-5.399 2.336-5.399 5.239v3.14c0 .895-.747 1.642-1.642 1.642-1.583 0-2.33-1.74-2.33-1.74V4.545c0-1.053.895-1.956 1.956-1.956h6.375z"/></svg>
+                        </a>
+                        <a href="https://wa.me/923xxxxxxxxx" target="_blank" class="text-gray-400 hover:text-green-500 transition" aria-label="WhatsApp">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.001 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm4.721 16.516c-.234.394-1.353.447-1.353.447-1.02.046-1.89-.526-2.058-.694-1.127-.57-2.313-1.267-3.052-1.914-.543-.473-1.023-1.002-1.39-1.564-.492-.748-.82-1.563-.95-2.26-.067-.367-.24-1.077-.24-1.728s.45-1.042.66-1.266c.211-.225.568-.42.923-.42s.675.05.975.75c.3.7.8 1.4.95 1.55s.31.22.56.22c.25 0 .37-.15.49-.28.12-.13.56-1.29.69-1.55.13-.26.26-.35.49-.35.23 0 1.48.56 1.76.79.28.23.49.69.49 1.4s-.37 1.34-.49 1.47c-.12.13-.24.23-.49.49l-.24.24c-.23.23-.49.34-.49.57s.0.45.23.69c.23.23.56.56.81.81.25.25.5.49.56.74.06.25.04.49-.07.72-.1.23-.48.9-.65 1.05z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 border-t border-gray-700 pt-4 text-center">
+                <p class="text-sm text-white-500">© <span id="current-year"></span> Master Solar System. All Rights Reserved. | Designed for Speed and Sustainability</p>
+            </div>
+        </div>
+    </footer>
+
+
+    {% include "device_detail.html" %} 
+
+<div class="modal fade" id="addDeviceModal" tabindex="-1" aria-labelledby="addDeviceModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-md modal-dialog-centered">
+            <div class="modal-content bg-gray-900 text-white rounded-xl shadow-2xl border border-gray-700">
+                <div class="modal-header border-gray-700">
+                    <h5 class="modal-title font-bold" id="addDeviceModalLabel"><i class="fas fa-plug me-2 text-blue-400"></i> Add New Device</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                
+                <form id="add-device-form">
+                    <div class="modal-body p-6">
+                        
+                        <div class="mb-4">
+                            <label for="new-device-name" class="form-label text-gray-300 font-medium">Device Name (e.g., HVAC Unit A)</label>
+                            <input type="text" 
+                                class="form-control bg-gray-800 border-gray-600 text-white p-2.5 
+                                        focus:ring-2 focus:ring-blue-500 focus:border-blue-500 
+                                        focus:bg-gray-700 focus:text-white 
+                                        placeholder-gray-400" id="new-device-name" 
+                                required 
+                                placeholder="Must be unique">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="new-device-room" class="form-label text-gray-300 font-medium">Room/Location (e.g., Kitchen 2)</label>
+                            <input type="text" 
+                                class="form-control bg-gray-800 border-gray-600 text-white p-2.5 
+                                        focus:ring-2 focus:ring-blue-500 focus:border-blue-500 
+                                        focus:bg-gray-700 focus:text-white 
+                                        placeholder-gray-400" id="new-device-room" 
+                                required 
+                                placeholder="Location for filtering">
+                        </div>
+                        
+                        <div class="form-check form-switch mb-4 p-3 bg-gray-800 rounded-lg border border-red-700/50">
+                            <input class="form-check-input bg-gray-600 border-gray-500" type="checkbox" id="new-device-is-critical" role="switch">
+                            <label class="form-check-label text-red-300 font-semibold ml-2" for="new-device-is-critical">Mark as Critical Device</label>
+                            <p class="text-xs text-gray-400 mt-1">If critical, the initial power/ampere thresholds will be set higher.</p>
+                        </div>
+
+                        <div id="add-device-status-message" class="mt-4">
+                            </div>
+
+                    </div>
+                    <div class="modal-footer border-gray-700">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-success" id="save-new-device-btn">
+                            <i class="fas fa-save me-2"></i> Save Device
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script> 
+    
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script> 
+    
+    <script>
+        // Custom Initialization Script
+        document.addEventListener('DOMContentLoaded', () => {
+             // Set Current Year
+            const yearElement = document.getElementById('current-year');
+            if (yearElement) {
+                yearElement.textContent = new Date().getFullYear();
+            }
+
+            // Time Display (Optional, using current time)
+            const timeElement = document.getElementById('current-time');
+            if (timeElement) {
+                timeElement.textContent = new Date().toLocaleTimeString('en-US');
+            }
+            
+            // NOTE: Frontend's script.js has startDashboardSimulator(). 
+            // We rely on LMS's loadDashboard() (in dashboard.js) to fetch real data 
+            // and update the KPIs, overriding the simulator.
+
+            // Start LMS Dashboard Logic
+            if (typeof loadDashboard === 'function') {
+                loadDashboard(); 
+                // Real-time Mocking ke liye: Har 5 seconds mein data refresh (from dashboard.html code)
+                setInterval(loadDashboard, 5000); 
+            }
+        });
+    </script>
+</body>
+</html>
